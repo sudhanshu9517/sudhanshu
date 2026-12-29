@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}<h1 class="h3">Dashboard</h1>
+<p class="text-muted">The seeded DEMO records are synthetic. Predictions are estimates.</p>{% include "_filters.html" %}
+{% if not stats.Students %}<div class="panel">No records match. Clear the filters or add a student.</div>{% else %}
+<div class="stats">{% for k, v in stats.items() %}<div><b>{{ v }}</b>{{ k }}</div>{% endfor %}</div>
+<div class="grid">{% for t in charts %}<div class="panel"><h2 class="h6">{{ t }}</h2><canvas id="b{{ loop.index0 }}"></canvas></div>{% endfor %}
+{% for t in scatter %}<div class="panel"><h2 class="h6">{{ t }}</h2><canvas id="s{{ loop.index0 }}"></canvas></div>{% endfor %}</div>
+<div class="panel mt-3"><h2 class="h6">Top students</h2>{% for s in top %}<div><a href="{{ url_for('profile', sid=s.id) }}">{{ s.name }}</a> ({{ s.department }}): {{ s.previous_marks }}</div>{% endfor %}</div>{% endif %}
+<div class="panel mt-3"><h2 class="h6">Model evaluation on the synthetic test set</h2>
+{% for name, m in metrics.items() %}<p><b>{{ name }}:</b> {% for k, v in m.items() %}{{ k }} = {{ v|round(3) if v is float else v }}{{ "; " if not loop.last }}{% endfor %}</p>{% endfor %}</div>
+<script>
+Object.values({{ charts|tojson }}).forEach((d,i)=>{const c=document.getElementById('b'+i); if(c) new Chart(c,{type:'bar',data:{labels:Object.keys(d),datasets:[{data:Object.values(d),backgroundColor:'#5b3fd1'}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}})});
+Object.values({{ scatter|tojson }}).forEach((d,i)=>{const c=document.getElementById('s'+i); if(c) new Chart(c,{type:'scatter',data:{datasets:[{data:d,backgroundColor:'#1d4ed8'}]},options:{plugins:{legend:{display:false}}}})});
+</script>{% endblock %}

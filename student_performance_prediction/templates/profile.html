@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}{% set a = s.latest %}<h1 class="h3">{{ s.name }}</h1>
+<div class="d-flex gap-2 mb-3"><a class="btn btn-primary" href="{{ url_for('student_form', sid=s.id) }}">Edit</a>
+<a class="btn btn-outline-primary" href="{{ url_for('report', sid=s.id) }}">Download PDF</a>
+<form method="post" action="{{ url_for('delete', sid=s.id) }}" onsubmit="return confirm('Delete this student and their history?')"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-outline-danger">Delete</button></form></div>
+<div class="panel mb-3"><p>Predicted marks <b>{{ a.predicted_marks }}</b> ({{ a.performance_category }}). <span class="risk {{ a.risk_category }}">{{ a.risk_category }} risk, {{ "%.0f"|format(a.risk_probability*100) }}%</span></p>
+<p><b>Factors:</b> {{ a.main_risk_factors }}</p><p class="mb-0"><b>Recommendations:</b> {{ a.recommended_actions }}</p></div>
+<div class="panel row g-2 mb-3">{% for f in fields %}<div class="col-md-4"><small class="text-muted">{{ f[1] }}</small><br>{{ s|attr(f[0]) }}</div>{% endfor %}</div>
+<div class="panel"><h2 class="h6">Prediction history</h2><table class="table"><tr><th>Date</th><th>Marks</th><th>Risk</th><th>Models</th></tr>
+{% for h in s.assessments|reverse %}<tr><td>{{ h.date.strftime('%d %b %Y %H:%M') }}</td><td>{{ h.predicted_marks }}</td><td>{{ h.risk_category }}</td><td>{{ h.model_name }}</td></tr>{% endfor %}</table></div>{% endblock %}

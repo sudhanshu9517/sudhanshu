@@ -1,0 +1,5 @@
+<form class="row g-2 mb-3">{% if search %}<div class="col-sm-3"><input class="form-control" name="q" placeholder="Name or ID" value="{{ request.args.q }}"></div>{% endif %}
+{% for key, vals in options.items() if search or key in ['department','semester','academic_year'] %}
+<div class="col-6 col-sm"><select class="form-select" name="{{ key }}"><option value="">All: {{ key.replace('_',' ') }}</option>
+{% for v in vals %}<option {{ 'selected' if request.args.get(key) == v|string }}>{{ v }}</option>{% endfor %}</select></div>{% endfor %}
+<div class="col-auto"><button class="btn btn-primary">Apply</button></div></form>

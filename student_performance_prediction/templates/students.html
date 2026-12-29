@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h1 class="h3">Students ({{ students|length }})</h1>
+{% set search = true %}{% include "_filters.html" %}
+<div class="panel table-responsive"><table class="table table-hover"><tr><th>ID</th><th>Name</th><th>Department</th><th>Attendance</th><th>Previous</th><th>Predicted</th><th>Risk</th><th>Main factors</th></tr>
+{% for s in students %}<tr><td>{{ s.student_id }}</td><td><a href="{{ url_for('profile', sid=s.id) }}">{{ s.name }}</a></td><td>{{ s.department }}</td><td>{{ s.attendance }}%</td><td>{{ s.previous_marks }}</td><td>{{ s.latest.predicted_marks }}</td>
+<td><span class="risk {{ s.latest.risk_category }}">{{ s.latest.risk_category }} {{ "%.0f"|format(s.latest.risk_probability*100) }}%</span></td><td>{{ s.latest.main_risk_factors }}</td></tr>
+{% else %}<tr><td colspan="8">No students match these filters.</td></tr>{% endfor %}</table></div>{% endblock %}
