@@ -22,6 +22,16 @@ A Flask web app that manages student records, predicts final examination marks, 
 - **Student profile:** academic details and assessment history.
 - **PDF reports:** downloadable risk report for any student.
 
+## 📸 Screenshots
+
+| Login | Students |
+|---|---|
+| ![Login](screenshots/login.png) | ![Students](screenshots/students.png) |
+
+**Student profile**
+
+![Student profile](screenshots/student-profile.png)
+
 ## 🛠️ Tech Stack
 
 | Layer | Technology |
@@ -37,8 +47,8 @@ A Flask web app that manages student records, predicts final examination marks, 
 You need Python 3.10+, Git and an internet connection (Bootstrap and Chart.js load from a CDN).
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/sudhanshu9517/sudhanshu.git
+cd sudhanshu
 
 python -m venv venv
 venv\Scripts\activate          # Linux/macOS: source venv/bin/activate
@@ -55,6 +65,8 @@ Open <http://127.0.0.1:5000>. On first run, the app creates the database with 50
 ### Demo Login
 
 | Username | Password |
+|---|---|
+| `admin` | `admin123` |
 
 These credentials are for local testing only. Change them before any real use.
 
@@ -113,4 +125,4 @@ Password hashing, session-based login, CSRF protection and parameterised SQL que
 
 ## 👤 Author
 
-**Sudhanshu Yadav**
+**Sudhanshu Yadav** ([@sudhanshu9517](https://github.com/sudhanshu9517)),  (Final-Year Project)
